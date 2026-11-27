@@ -1,0 +1,16 @@
+{% extends "booking/base.html" %}
+
+{% block title %}Добавление оборудования{% endblock %}
+
+{% block content %}
+<h1>Добавление оборудования</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div style="margin-top: 16px;">
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{% url 'equipment_list' %}" class="btn">К каталогу</a>
+  </div>
+</form>
+{% endblock %}

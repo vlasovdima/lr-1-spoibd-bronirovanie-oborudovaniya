@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Учёт и бронирование оборудования{% endblock %}</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f5f7fa;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+    .topbar {
+      background: #1e3a8a;
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a {
+      color: #ffffff;
+      text-decoration: none;
+      margin-right: 16px;
+      font-weight: 500;
+    }
+    .topbar a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      max-width: 980px;
+      margin: 24px auto;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .btn-warning {
+      background: #f59e0b;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+    .btn-danger {
+      background: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+    .alert {
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+    .alert-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+    .alert-info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .badge-off {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .inline-form {
+      display: inline;
+    }
+    .filter-box {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      margin: 16px 0;
+    }
+    .filter-box label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: #475569;
+    }
+    input[type="text"], input[type="password"], input[type="datetime-local"], input[type="date"], select {
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    .errorlist {
+      color: #b91c1c;
+      margin: 4px 0 8px;
+      padding-left: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <a href="{% url 'reservation_list' %}">Мои бронирования</a>
+      <a href="{% url 'equipment_list' %}">Каталог оборудования</a>
+      {% if user.is_staff %}
+        <a href="/admin/">Администрирование</a>
+      {% endif %}
+    </div>
+    <div>
+      {% if user.is_authenticated %}
+        <span style="margin-right: 12px;">Пользователь: <strong>{{ user.username }}</strong></span>
+        <form method="post" action="{% url 'logout' %}" class="inline-form">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-sm">Выйти</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Войти</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="container">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-info">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

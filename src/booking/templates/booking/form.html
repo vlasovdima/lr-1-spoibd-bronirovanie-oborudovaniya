@@ -1,0 +1,35 @@
+{% extends "booking/base.html" %}
+
+{% block title %}{% if is_edit %}Редактирование бронирования{% else %}Новое бронирование{% endif %}{% endblock %}
+
+{% block content %}
+<h1>{% if is_edit %}Редактирование бронирования #{{ item.pk }}{% else %}Бронирование оборудования{% endif %}</h1>
+
+{% if form.non_field_errors %}
+  <div class="alert alert-error">
+    <strong>Не удалось сохранить бронирование:</strong>
+    {{ form.non_field_errors }}
+  </div>
+{% endif %}
+
+{% if form.errors and not form.non_field_errors %}
+  <div class="alert alert-error">
+    Проверьте правильность заполнения полей формы.
+  </div>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  {% for field in form %}
+    <p>
+      {{ field.label_tag }}
+      {{ field }}
+      {% if field.errors %}{{ field.errors }}{% endif %}
+    </p>
+  {% endfor %}
+  <div style="margin-top: 16px;">
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{% url 'reservation_list' %}" class="btn">К списку</a>
+  </div>
+</form>
+{% endblock %}

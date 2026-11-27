@@ -1,0 +1,24 @@
+{% extends "booking/base.html" %}
+
+{% block title %}Вход в систему{% endblock %}
+
+{% block content %}
+<h1>Вход в систему бронирования</h1>
+
+{% if form.errors %}
+  <div class="alert alert-error">
+    Неверное имя пользователя или пароль.
+  </div>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-primary">Войти</button>
+</form>
+
+<p style="margin-top: 18px; color: #64748b; font-size: 13px;">
+  Учебные учётные записи после команды <code>seed_demo</code>:
+  <code>ivanov / pass12345</code>, <code>petrov / pass12345</code>, администратор <code>admin / admin12345</code>.
+</p>
+{% endblock %}

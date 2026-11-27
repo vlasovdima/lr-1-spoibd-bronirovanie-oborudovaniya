@@ -1,0 +1,41 @@
+{% extends "booking/base.html" %}
+
+{% block title %}Каталог оборудования{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center;">
+  <h1>Каталог оборудования</h1>
+  <a href="{% url 'equipment_create' %}" class="btn btn-primary">+ Добавить оборудование</a>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Название</th>
+      <th>Инвентарный номер</th>
+      <th>Статус</th>
+      <th>Активных броней</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for eq in equipments %}
+      <tr>
+        <td>{{ eq.name }}</td>
+        <td><code>{{ eq.inventory_number }}</code></td>
+        <td>
+          {% if eq.is_active %}
+            <span class="badge badge-ok">Доступно</span>
+          {% else %}
+            <span class="badge badge-off">Неактивно</span>
+          {% endif %}
+        </td>
+        <td>{{ eq.active_bookings }}</td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="4">Оборудование ещё не добавлено.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
